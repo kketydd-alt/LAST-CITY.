@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b18">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>LAST CITY 1.2</title>
+<style>
+:root{--cyan:#72efff;--violet:#b38aff;--panel:#101832}
+*{box-sizing:border-box}body{margin:0;background:#070a16;color:#edf4ff;font-family:system-ui,Arial;overflow-x:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;background:#0d142a;border-bottom:1px solid #26365f;position:sticky;top:0;z-index:3}
+h1{font-size:19px;letter-spacing:3px;color:var(--cyan);margin:0;text-shadow:0 0 14px #39cfff}
+#stats{font-size:12px;color:#c9d8ff;text-align:right;line-height:1.5}
+main{max-width:780px;margin:auto;padding:12px}.panel{background:linear-gradient(145deg,#111b38,#0c1228);border:1px solid #2a3c6b;border-radius:15px;padding:12px;margin-bottom:12px;box-shadow:0 8px 28px #0005}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:750;letter-spacing:.7px}
+.tag{font-size:10px;color:#8beeff;border:1px solid #3e7590;border-radius:30px;padding:4px 8px}
+#scene{height:min(48vh,390px);min-height:265px;position:relative;overflow:hidden;border:1px solid #334b80;border-radius:12px;background:radial-gradient(ellipse at 50% 70%,#28315b 0,#141b3b 42%,#090f24 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#a5eaff 1px,transparent 1.5px),radial-gradient(#a5eaff 1px,transparent 1.5px);background-size:67px 59px,103px 87px;background-position:10px 5px,35px 24px;opacity:.4}
+.road{position:absolute;bottom:-5%;left:34%;width:33%;height:55%;background:linear-gradient(90deg,#10172d,#252d4d,#10172d);transform:perspective(120px) rotateX(12deg);border-left:2px solid #5a6b9c;border-right:2px solid #5a6b9c}
+.road:after{content:"";position:absolute;left:49%;height:100%;border-left:2px dashed #e3d5a0;opacity:.65}
+.building{position:absolute;bottom:8%;background:linear-gradient(90deg,#0a1023,#1a2850,#0a1023);border:1px solid #5169a0;box-shadow:inset 0 0 24px #273d79,0 0 18px #324a8b55}
+.building:after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(0deg,transparent 0 17px,#65dfff 18px 20px,transparent 21px 32px);opacity:.55}
+.b1{left:3%;width:25%;height:68%}.b2{left:30%;width:18%;height:88%}.b3{right:3%;width:25%;height:73%}
+.neon{position:absolute;top:16%;left:34%;font-size:11px;color:#f2aaff;text-shadow:0 0 8px #e56aff;letter-spacing:2px}
+#player{position:absolute;left:47%;bottom:17%;width:20px;height:31px;background:#f1cda0;border:2px solid var(--cyan);border-radius:5px;box-shadow:0 0 15px #4ceaff;z-index:2;transition:left .09s,bottom .09s}
+#player:before{content:"";position:absolute;left:3px;top:4px;width:9px;height:7px;background:#25314e;border-radius:2px}
+.fragment{position:absolute;width:13px;height:13px;background:#8bfff4;transform:rotate(45deg);box-shadow:0 0 14px #43fff1;border:1px solid white;z-index:1}
+.f1{left:16%;bottom:28%}.f2{left:77%;bottom:43%}.f3{left:57%;bottom:72%}
+#terminal{position:absolute;right:9%;top:13%;width:22px;height:35px;border:2px solid #b08aff;background:#35235b;box-shadow:0 0 16px #a76bff;z-index:1}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.hud span{font-size:11px;color:#c3d4ff;background:#0b1228;border:1px solid #263b69;padding:5px 8px;border-radius:8px}
+#missionText{font-size:13px;line-height:1.5;color:#d2ddff}.bar{height:7px;background:#080e20;border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#47dfff,#a47cff);transition:width .2s}
+.controls{display:grid;grid-template-columns:repeat(3,58px);gap:7px;justify-content:center;margin:12px 0 3px}
+button{border:1px solid #4b6da8;background:linear-gradient(180deg,#1c2d57,#14203e);color:#fff;border-radius:10px;padding:11px;font-weight:750;touch-action:manipulation}
+button:active{filter:brightness(1.5);transform:scale(.97)}.controls button{font-size:19px;padding:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:110px}
+.secondary{background:#151a32;border-color:#39456c}.small{font-size:11px;color:#8fa4d6;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#18264a;border:1px solid #6bdff5;border-radius:12px;padding:10px 14px;font-size:12px;z-index:5;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+@media(min-width:650px){main{padding:18px}#scene{height:390px}}
+</style>
+</head>
+<body>
+<header><h1>LAST CITY</h1><div id="stats">УРОВЕНЬ 1<br>0 монет · 0 XP</div></header>
+<main>
+<section class="panel">
+ <div class="topline"><span>НЕОНОВЫЙ РАЙОН</span><span class="tag">ЗОНА 01</span></div>
+ <div id="scene" aria-label="Игровая карта">
+  <div class="stars"></div><div class="neon">NIGHT DISTRICT</div>
+  <div class="building b1"></div><div class="building b2"></div><div class="building b3"></div><div class="road"></div>
+  <div class="fragment f1" id="frag0"></div><div class="fragment f2" id="frag1"></div><div class="fragment f3" id="frag2"></div>
+  <div id="terminal"></div><div id="player"></div>
+ </div>
+ <div class="hud"><span id="fragCount">Фрагменты: 0/3</span><span id="level">Уровень: 1</span><span>Сохранение: авто</span></div>
+ <div class="controls">
+  <span></span><button data-move="up" aria-label="Вверх">▲</button><span></span>
+  <button data-move="left" aria-label="Влево">◀</button><button data-move="down" aria-label="Вниз">▼</button><button data-move="right" aria-label="Вправо">▶</button>
+ </div>
+ <div class="small" style="text-align:center">На компьютере также работают стрелки и WASD</div>
+</section>
+<section class="panel">
+ <div class="topline"><span>ТЕКУЩЕЕ ЗАДАНИЕ</span><span class="tag" id="questTag">НОВОЕ</span></div>
+ <div id="missionText">Диспетчер: В районе спрятаны 3 фрагмента данных. Собери их и активируй терминал.</div>
+ <div class="bar"><i id="progress"></i></div>
+ <div class="actions" style="margin-top:10px"><button id="startQuest">Принять задание</button><button id="save" class="secondary">Сохранить</button><button id="reset" class="secondary">Сбросить прогресс</button></div>
+</section>
+<section class="panel">
+ <div class="topline"><span>СВЯЗЬ С ГОРОДОМ</span><span class="tag">ДИСПЕТЧЕР</span></div>
+ <div class="small">«Город хранит больше секретов, чем кажется. Собирай данные, исследуй улицы и повышай свой уровень».</div>
+</section>
+<div class="small" style="text-align:center;padding:5px">LAST CITY 1.2 · мобильная демо-версия · прогресс сохраняется на устройстве</div>
+</main><div id="toast"></div>
+<script>
+const defaults={x:47,y:17,coins:0,xp:0,accepted:false,done:false,fragments:[false,false,false]};
+let state;try{state={...defaults,...JSON.parse(localStorage.getItem('lastcity-save')||'{}')};if(!Array.isArray(state.fragments)||state.fragments.length!==3)state.fragments=[false,false,false]}catch(e){state={...defaults,fragments:[false,false,false]}}
+const player=document.getElementById('player'),stats=document.getElementById('stats'),msg=document.getElementById('missionText'),toast=document.getElementById('toast');
+let toastTimer;
+function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1800)}
+function save(){localStorage.setItem('lastcity-save',JSON.stringify(state));}
+function render(){
+ player.style.left=state.x+'%';player.style.bottom=state.y+'%';
+ const lvl=1+Math.floor(state.xp/100);
+ stats.innerHTML=`УРОВЕНЬ ${lvl}<br>${state.coins} монет · ${state.xp} XP`;
+ document.getElementById('level').textContent='Уровень: '+lvl;
+ const count=state.fragments.filter(Boolean).length;
+ document.getElementById('fragCount').textContent=`Фрагменты: ${count}/3`;
+ state.fragments.forEach((got,i)=>document.getElementById('frag'+i).style.display=got?'none':'block');
+ document.getElementById('progress').style.width=(count/3*100)+'%';
+ document.getElementById('questTag').textContent=state.done?'ВЫПОЛНЕНО':state.accepted?'В ПРОЦЕССЕ':'НОВОЕ';
+ if(state.done)msg.textContent='Задание выполнено! Ты восстановил данные терминала. Награда: 150 монет и 100 XP.';
+ else if(state.accepted)msg.textContent=`Собери 3 фрагмента данных (${count}/3), затем подойди к терминалу в правом верхнем углу района.`;
+ save();
+}
+function near(ax,ay,bx,by){return Math.abs(ax-bx)<7&&Math.abs(ay-by)<10}
+function move(dx,dy){
+ state.x=Math.max(3,Math.min(92,state.x+dx));state.y=Math.max(5,Math.min(82,state.y+dy));
+ const positions=[[16,28],[77,43],[57,72]];
+ if(state.accepted&&!state.done)positions.forEach((p,i)=>{if(!state.fragments[i]&&near(state.x,state.y,p[0],p[1])){state.fragments[i]=true;notify('Фрагмент данных найден!');}});
+ if(state.accepted&&!state.done&&state.fragments.every(Boolean)&&near(state.x,state.y,89,78)){state.done=true;state.coins+=150;state.xp+=100;notify('Задание выполнено! +150 монет, +100 XP');}
+ render();
+}
+document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.move;move(m==='left'?-4:m==='right'?4:0,m==='up'?5:m==='down'?-5:0)}));
+document.getElementById('startQuest').onclick=()=>{if(state.done){notify('Это задание уже выполнено');return}state.accepted=true;render();notify('Задание принято!')};
+document.getElementById('save').onclick=()=>{save();notify('Прогресс сохранён')};
+document.getElementById('reset').onclick=()=>{if(confirm('Точно сбросить весь прогресс?')){state={...defaults,fragments:[false,false,false]};render();notify('Прогресс сброшен')}};
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','w'].includes(k))move(0,5);if(['arrowdown','s'].includes(k))move(0,-5);if(['arrowleft','a'].includes(k))move(-4,0);if(['arrowright','d'].includes(k))move(4,0)});
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
